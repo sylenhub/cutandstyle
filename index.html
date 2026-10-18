@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cut &amp; Style Frisør – by Phinya</title>
+<meta name="description" content="Cut &amp; Style Frisør – frisør for herrer og damer. Hår for hele familien, av Phinya.">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600&family=Sarabun:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --svart: #0E0C0A;
+    --gull: #E3BE6B;
+    --gull-mork: #8A6420;
+    --krem: #F5F1E8;
+    --hvit: #FFFDF8;
+    --tekst: #1E2328;
+    --tekst-dempet: #4A4F55;
+    --linje: #E6DFCF;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--tekst);
+    background: var(--krem);
+  }
+  h1, h2, h3 { font-family: 'Prompt', sans-serif; font-weight: 600; margin: 0; line-height: 1.15; }
+  p { margin: 0; }
+  img { max-width: 100%; display: block; }
+  .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* Knapper */
+  .knapp {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 14px 28px; border-radius: 999px;
+    font-family: 'Prompt', sans-serif; font-weight: 600; text-decoration: none;
+    background: var(--gull); color: var(--svart);
+    transition: background .2s;
+  }
+  .knapp:hover { background: #F3D58F; }
+  .knapp-omriss { background: transparent; color: var(--krem); border: 1px solid #6B5A36; font-family: 'Sarabun', sans-serif; font-weight: 500; }
+  .knapp-omriss:hover { background: #1F1A12; }
+
+  /* Toppmeny */
+  header { background: var(--svart); border-bottom: 1px solid #3A2F1C; position: sticky; top: 0; z-index: 10; }
+  .meny { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
+  .merke { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--krem); font-family: 'Prompt', sans-serif; font-weight: 600; font-size: 20px; }
+  .merke img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+  .merke span { color: var(--gull); }
+  nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; font-weight: 500; font-size: 16px; }
+  nav a { color: var(--krem); text-decoration: none; }
+  nav a:hover { color: var(--gull); }
+  nav .knapp { padding: 10px 20px; font-size: 16px; }
+
+  /* Hero */
+  .hero { background: var(--svart); color: var(--krem); }
+  .hero .container { display: flex; flex-wrap: wrap; align-items: center; gap: 56px; padding-top: 72px; padding-bottom: 88px; }
+  .hero-tekst { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+  .hero h1 { font-size: clamp(38px, 6vw, 56px); line-height: 1.1; }
+  .hero h1 span { color: var(--gull); }
+  .hero p { font-size: 20px; color: #D8D1C2; max-width: 30rem; }
+  .knapper { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
+  .hero-logo { flex: 1 1 320px; min-width: 0; display: flex; justify-content: center; }
+  .hero-logo img { width: 100%; max-width: 420px; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
+
+  /* Seksjoner */
+  .seksjon .container { display: flex; flex-wrap: wrap; gap: 48px; padding-top: 88px; padding-bottom: 88px; }
+  .seksjon-lys { background: var(--hvit); border-top: 1px solid var(--linje); border-bottom: 1px solid var(--linje); }
+  .overtittel { font-size: 14px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: var(--gull-mork); }
+  .hero .overtittel { color: var(--gull); }
+  h2 { font-size: clamp(32px, 4.5vw, 40px); }
+  h3 { font-size: 24px; }
+  .kol { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+  .kol-smal { flex: 1 1 280px; }
+  .kol-bred { flex: 2 1 460px; }
+  .dempet { color: var(--tekst-dempet); }
+
+  /* Prisliste */
+  .prisliste { background: var(--hvit); border-radius: 16px; padding: 12px 32px; box-shadow: 0 1px 0 var(--linje); }
+  .rad { display: flex; justify-content: space-between; gap: 16px; padding: 20px 0; border-bottom: 1px dashed #D9D1BF; }
+  .rad:last-child { border-bottom: 0; }
+  .rad strong { font-weight: 600; white-space: nowrap; }
+
+  /* Erfaring */
+  .erfaring { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid var(--linje); }
+  .erfaring:last-child { border-bottom: 1px solid var(--linje); }
+  .erfaring .aar { font-weight: 600; color: var(--gull-mork); }
+  .erfaring .tittel { font-weight: 600; }
+
+  /* Åpningstider */
+  .tider .rad { padding: 12px 0; border-bottom: 1px solid var(--linje); }
+  .tider .rad:last-child { border-bottom: 0; }
+  .kart { height: 220px; border-radius: 16px; background: #E9E2D2; border: 1px dashed #BFB49C; display: flex; align-items: center; justify-content: center; color: #5E5646; font-weight: 500; }
+
+  /* Bunntekst */
+  footer { background: var(--svart); color: #D8D1C2; }
+  footer .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding-top: 48px; padding-bottom: 48px; }
+  .bunn-navn { font-family: 'Prompt', sans-serif; font-weight: 600; font-size: 20px; color: var(--krem); }
+  .bunn-navn span { color: var(--gull); }
+  .liten { font-size: 16px; }
+
+  @media (max-width: 600px) {
+    nav { gap: 8px 18px; }
+    .prisliste { padding: 8px 20px; }
+    .erfaring { grid-template-columns: 1fr; gap: 2px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container meny">
+    <a class="merke" href="#top">
+      <img src="logo.jpg" alt="">
+      Cut &amp; Style <span>Frisør</span>
+    </a>
+    <nav aria-label="Hovedmeny">
+      <a href="#tjenester">Tjenester</a>
+      <a href="#om-meg">Om meg</a>
+      <a href="#apningstider">Åpningstider</a>
+      <a class="knapp" href="tel:[TELEFONNUMMER]">Ring og bestill</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="top" class="hero">
+    <div class="container">
+      <div class="hero-tekst">
+        <div class="overtittel">Frisør for herrer og damer</div>
+        <h1>Din stil, <span>vår lidenskap.</span></h1>
+        <p>Hår for hele familien, av Phinya. Klipp som passer ansiktet ditt og hverdagen din.</p>
+        <div class="knapper">
+          <a class="knapp" href="tel:[TELEFONNUMMER]">Ring og bestill [TELEFONNUMMER]</a>
+          <a class="knapp knapp-omriss" href="#tjenester">Se priser</a>
+        </div>
+      </div>
+      <div class="hero-logo">
+        <img src="logo.jpg" alt="Cut &amp; Style Frisør-logo – by Phinya">
+      </div>
+    </div>
+  </section>
+
+  <section id="tjenester" class="seksjon">
+    <div class="container">
+      <div class="kol kol-smal">
+        <div class="overtittel">Priser</div>
+        <h2>Tjenester og priser</h2>
+        <p class="dempet">Enkle og ærlige priser. Stikk innom, eller ring på forhånd for å få en tid som passer deg.</p>
+      </div>
+      <div class="kol-bred prisliste">
+        <div class="rad"><span>Herreklipp</span><strong>100 baht</strong></div>
+        <div class="rad"><span>Dameklipp</span><strong>200 baht</strong></div>
+        <div class="rad"><span>Vask og føning</span><strong>150 baht</strong></div>
+        <div class="rad"><span>Barneklipp</span><strong>80 baht</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="om-meg" class="seksjon seksjon-lys">
+    <div class="container">
+      <div class="kol">
+        <div class="overtittel">Om meg</div>
+        <h2>Hei, jeg heter Phinya</h2>
+        <p>Jeg er frisør og elsker god service. Jeg velger klipp som passer hver kundes ansikt og livsstil: klipp, stuss, vask, føning og styling.</p>
+        <p>Etter mer enn 13 år bak stolen åpnet jeg Cut &amp; Style Frisør i 2026.</p>
+      </div>
+      <div class="kol" style="gap: 0">
+        <h3 style="margin-bottom: 12px">Arbeidserfaring</h3>
+        <div class="erfaring">
+          <div class="aar">2026 – nå</div>
+          <div><div class="tittel">Eier</div><div class="dempet">Cut &amp; Style Frisør</div></div>
+        </div>
+        <div class="erfaring">
+          <div class="aar">2016 – 2025</div>
+          <div><div class="tittel">Frisør</div><div class="dempet">[Forrige salong] · 10 år</div></div>
+        </div>
+        <div class="erfaring">
+          <div class="aar">2012 – 2016</div>
+          <div><div class="tittel">Frisørassistent</div><div class="dempet">Frisøropplæring</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="apningstider" class="seksjon">
+    <div class="container">
+      <div class="kol tider">
+        <div class="overtittel">Besøk oss</div>
+        <h2>Åpningstider</h2>
+        <div>
+          <div class="rad"><span>Mandag – fredag</span><strong>[TIDER]</strong></div>
+          <div class="rad"><span>Lørdag</span><strong>[TIDER]</strong></div>
+          <div class="rad"><span>Søndag</span><strong>[TIDER]</strong></div>
+        </div>
+      </div>
+      <div class="kol">
+        <h3>Finn oss</h3>
+        <p>[GATEADRESSE]<br>[STED, PROVINS]</p>
+        <!-- Bytt ut denne boksen med et Google Maps-innbyggingskart (Del → Bygg inn et kart) -->
+        <div class="kart">[Kart]</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div>
+      <div class="bunn-navn">Cut &amp; Style <span>Frisør</span></div>
+      <div class="liten">Din stil – vår lidenskap · by Phinya</div>
+    </div>
+    <a class="knapp" href="tel:[TELEFONNUMMER]">Ring og bestill [TELEFONNUMMER]</a>
+  </div>
+</footer>
+
+</body>
+</html>
