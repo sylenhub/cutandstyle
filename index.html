@@ -106,6 +106,19 @@
   .galleri img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 16px; }
   .galleri figcaption { margin-top: 8px; font-size: 16px; color: var(--tekst-dempet); text-align: center; }
 
+    /* Pristabell */
+  .pristabell { width: 100%; border-collapse: collapse; }
+  .pristabell th, .pristabell td { padding: 14px 0 14px 16px; text-align: right; vertical-align: top; }
+  .pristabell th:first-child, .pristabell td:first-child { padding-left: 0; text-align: left; }
+  .pristabell td { border-top: 1px dashed #D9D1BF; white-space: nowrap; }
+  .pristabell td:first-child { white-space: normal; }
+  .pristabell thead th { font-size: 16px; font-weight: 600; line-height: 1.3; }
+  .pristabell thead span { white-space: nowrap; }
+  .pristabell .gruppe th { padding-top: 24px; border-top: 1px solid var(--linje); font-family: 'Prompt', sans-serif; font-size: 20px; font-weight: 600; color: var(--gull-mork); }
+  .pristabell .gruppe + tr td { border-top: 0; }
+  .pristabell .kampanje { font-weight: 600; }
+  .pristabell td small { font-size: 15px; font-weight: 400; color: var(--tekst-dempet); }
+
   /* Bunntekst */
   footer { background: var(--svart); color: #D8D1C2; }
   footer .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding-top: 48px; padding-bottom: 48px; }
@@ -114,9 +127,10 @@
   .liten { font-size: 16px; }
 
   @media (max-width: 600px) {
-    .hero-logo { display: none; }
-    nav { gap: 8px 18px; }
-    .prisliste { padding: 8px 20px; }
+    .pristabell { font-size: 16px; }
+    .pristabell th, .pristabell td { padding-left: 10px; }
+    .pristabell thead th { font-size: 14px; }
+    .pristabell td small { font-size: 13px; }
   }
 </style>
 </head>
@@ -184,8 +198,8 @@
           <thead>
             <tr>
               <th scope="col">Tjeneste</th>
-              <th scope="col">Kampanjepris <small>ut februar 2027</small></th>
-              <th scope="col">Ordinær pris <small>fra 1. mars 2027</small></th>
+              <th scope="col">Pris til <span>28.02.27</span></th>
+              <th scope="col">Pris fra <span>01.03.27</span></th>
             </tr>
           </thead>
           <tbody>
@@ -207,7 +221,7 @@
       </div>
     </div>
   </section>
-  
+
   <section id="apningstider" class="seksjon seksjon-lys">
     <div class="container">
       <div class="kol tider">
