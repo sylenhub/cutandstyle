@@ -99,6 +99,13 @@
   .tider .rad:last-child { border-bottom: 0; }
   .kart { display: block; width: 100%; height: 320px; border: 0; border-radius: 16px; background: #E9E2D2; }
 
+    /* Galleri */
+  .galleri-topp { flex: 1 1 100%; }
+  .galleri { flex: 1 1 100%; display: grid; grid-template-columns: repeat(2, minmax(0, var(--bredde, 360px))); gap: 20px; }
+  .galleri figure { margin: 0; }
+  .galleri img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 16px; }
+  .galleri figcaption { margin-top: 8px; font-size: 16px; color: var(--tekst-dempet); text-align: center; }
+
   /* Bunntekst */
   footer { background: var(--svart); color: #D8D1C2; }
   footer .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding-top: 48px; padding-bottom: 48px; }
@@ -215,16 +222,74 @@
 
   <section id="galleri" class="seksjon seksjon-lys">
     <div class="container">
-      <div class="kol kol-smal">
+      <div class="galleri-topp">
         <div class="overtittel">Galleri</div>
-        <h2>Ekspempel</h2>
+        <h2>Eksempler på frisyrer jeg har gjort</h2>
       </div>
-      <div class="kol kol-bred"> 
-        <p>Frisyrer jeg har gjort</p>
+
+      <!-- Størrelse: endre --bredde (gjelder alle bildene) -->
+      <div class="galleri" style="--bredde: 360px">
+
+        <!-- Rad 1 -->
+        <figure>
+          <img src="img/01.jpeg" alt="Beskriv bilde" loading="lazy">
+          <figcaption>Bildetekst</figcaption>
+        </figure>
+        <figure>
+          <img src="img/02.jpeg" alt="Beskriv bilde" loading="lazy">
+          <figcaption>Bildetekst</figcaption>
+        </figure>
+
+        <!-- Rad 2 -->
+        <figure>
+          <img src="img/03.jpeg" alt="Beskriv bilde" loading="lazy">
+          <figcaption>Bildetekst</figcaption>
+        </figure>
+        <figure>
+          <img src="img/04.jpeg" alt="Beskriv bilde" loading="lazy">
+          <figcaption>Bildetekst</figcaption>
+        </figure>
+
+        <!-- Rad 3 -->
+        <figure>
+          <img src="img/10.jpeg" alt="Beskriv bilde" loading="lazy">
+          <figcaption>Bildetekst</figcaption>
+        </figure>
+        <figure>
+          <img src="img/11.jpeg" alt="Beskriv bilde" loading="lazy">
+          <figcaption>Bildetekst</figcaption>
+        </figure>
+
+        <!-- Rad 4 -->
+        <figure>
+          <img src="img/12.jpeg" alt="Beskriv bilde" loading="lazy">
+          <figcaption>Bildetekst</figcaption>
+        </figure>
+        <figure>
+          <img src="img/20.jpeg" alt="Beskriv bilde" loading="lazy">
+          <figcaption>Bildetekst</figcaption>
+        </figure>
+
+        <!-- Rad 5 -->
+        <figure>
+          <img src="img/21.jpeg" alt="Beskriv bilde" loading="lazy">
+          <figcaption>Bildetekst</figcaption>
+        </figure>
+        <figure>
+          <img src="img/30.jpeg" alt="Beskriv bilde" loading="lazy">
+          <figcaption>Bildetekst</figcaption>
+        </figure>
+
+        <!-- Rad 6 -->
+        <figure>
+          <img src="img/31.jpeg" alt="Beskriv bilde" loading="lazy">
+          <figcaption>Bildetekst</figcaption>
+        </figure>
+
       </div>
     </div>
   </section>
-
+  
 <footer>
   <div class="container">
     <div>
